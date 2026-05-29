@@ -1,0 +1,21 @@
+[project]
+name = "kafka-fastapi"
+version = "0.1.0"
+description = "Apache Kafka + FastAPI event-driven microservices demo"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "kafka-python>=2.3.1",
+    "pydantic>=2.13.4",
+]
+
+[project.scripts]
+order = "scripts.order:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scripts"]
+
